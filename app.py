@@ -366,7 +366,7 @@ with st.sidebar:
 
             if os.path.exists(archivo):
                 with open(archivo, "r") as f:
-                st.session_state.messages = json.load(f)
+                    st.session_state.messages = json.load(f)
             else:
                 st.session_state.messages = [
                     {"role": "system", "content": system_prompt}
