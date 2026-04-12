@@ -10,8 +10,17 @@ import os
 import uuid
 
 # 🔐 USUARIO ÚNICO
-if "user_id" not in st.session_state:
-    st.session_state.user_id = str(uuid.uuid4())
+import uuid
+
+query_params = st.query_params
+
+if "user_id" in query_params:
+    user_id = query_params["user_id"]
+else:
+    user_id = str(uuid.uuid4())
+    st.query_params["user_id"] = user_id
+
+st.session_state.user_id = user_id
 
 HISTORY_FOLDER = "histories"
 
