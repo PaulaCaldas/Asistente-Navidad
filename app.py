@@ -274,30 +274,43 @@ h1 {
     margin-right: auto;
     max-width: 70%;
 }
-/* 🎯 HERO CENTRADO */
+arte del CSS:
+
+/* HERO CENTRADO */
 .hero {
     text-align: center;
     margin-top: 60px;
-    margin-bottom: 40px;
+    margin-bottom: 50px;
 }
 
-/* LOGO NIVARA */
+/* LOGO */
 .logo {
     font-family: 'Playfair Display', serif;
-    font-size: 48px;
-    letter-spacing: 4px;
+    font-size: 52px;
+    letter-spacing: 6px;
     color: #f5f5f5;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 
-    text-shadow: 0 0 25px rgba(255, 210, 160, 0.15);
+    text-shadow: 0 0 30px rgba(255, 210, 160, 0.15);
 }
 
 /* SUBTÍTULO */
 .subtitle {
     font-family: 'Inter', sans-serif;
     font-size: 16px;
-    color: rgba(255,255,255,0.75);
-    margin-bottom: 8px;
+    color: rgba(255,255,255,0.7);
+}
+
+/* MENSAJE IZQUIERDA */
+.welcome-left {
+    max-width: 800px;
+    margin: 0 auto;
+    margin-top: 20px;
+
+    text-align: left;
+
+    font-size: 15px;
+    color: #eaeaea;
 }
 
 /* TAGLINE */
@@ -310,11 +323,17 @@ h1 {
 """, unsafe_allow_html=True)
 
 # 🎄 TÍTULO PERSONALIZADO
-st.markdown('<h1 class="logo">NIVARA</h1>', unsafe_allow_html=True)
-st.markdown(
-    '<p class="subtitle">Dirección creativa para experiencias navideñas en retail</p>',
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div class="hero">
+
+    <div class="logo">NIVARA</div>
+
+    <div class="subtitle">
+        Dirección creativa para experiencias navideñas en retail
+    </div>
+
+</div>
+""", unsafe_allow_html=True)
 
 import os
 
@@ -532,13 +551,14 @@ if "messages" not in st.session_state:
             {"role": "system", "content": system_prompt}
         ]
 st.markdown("""
-<div class="welcome">
+<div class="welcome-left">
 
 Hola, soy <b>NIVARA</b><br>
 ¿Qué experiencia crearemos para esta Navidad?
 
 </div>
 """, unsafe_allow_html=True)
+
 # 💬 MOSTRAR CHAT
 for msg in st.session_state.messages[1:]:
 
