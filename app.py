@@ -6,8 +6,18 @@ import base64
 import io
 import pandas as pd
 import json
+import uuid
+
+# 🔐 USUARIO ÚNICO
+if "user_id" not in st.session_state:
+    st.session_state.user_id = str(uuid.uuid4())
 
 HISTORY_FOLDER = "histories"
+
+USER_FOLDER = f"{HISTORY_FOLDER}/{st.session_state.user_id}"
+
+if not os.path.exists(USER_FOLDER):
+    os.makedirs(USER_FOLDER)
 
 import os
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
@@ -338,7 +348,10 @@ if not os.path.exists(HISTORY_FOLDER):
     os.makedirs(HISTORY_FOLDER)
 
 # Lista de chats existentes
-chat_files = [f.replace(".json","") for f in os.listdir(HISTORY_FOLDER)]
+chat_files = []
+
+if os.path.exists(USER_FOLDER):
+    chat_files = [f.replace(".json","") for f in os.listdir(USER_FOLDER)]
 
 # ---------- SIDEBAR CORREGIDO ----------
 if "current_chat" not in st.session_state:
@@ -348,6 +361,7 @@ with st.sidebar:
 
     st.markdown('<h2 class="logo">NIVARA</h2>', unsafe_allow_html=True)
     st.markdown("### Proyectos")
+    st.sidebar.caption(f"Usuario: {st.session_state.user_id[:8]}")
 
     # BOTÓN NUEVO
     if st.button("＋ Nuevo proyecto"):
@@ -362,7 +376,7 @@ with st.sidebar:
 
             st.session_state.current_chat = chat
 
-            archivo = f"{HISTORY_FOLDER}/{chat}.json"
+            archivo = f"{USER_FOLDER}/{chat}.json"
 
             if os.path.exists(archivo):
                 with open(archivo, "r") as f:
@@ -380,7 +394,7 @@ with st.sidebar:
 
 # ---------- HISTORIAL ----------
 if chat_name:
-    HISTORY_FILE = f"{HISTORY_FOLDER}/{chat_name}.json"
+    HISTORY_FILE = f"{USER_FOLDER}/{chat_name}.json"
 else:
     HISTORY_FILE = None
 
