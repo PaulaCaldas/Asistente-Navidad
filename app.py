@@ -352,13 +352,25 @@ with st.sidebar:
     # BOTÓN NUEVO
     if st.button("＋ Nuevo proyecto"):
         st.session_state.current_chat = "nuevo"
-        st.session_state.messages = []
+        st.session_state.messages = [
+            {"role": "system", "content": system_prompt}
+        ]
 
     # LISTA DE PROYECTOS
     for chat in chat_files:
         if st.button(chat, key=f"chat_{chat}"):
-            st.session_state.current_chat = chat
-            st.session_state.messages = []
+
+        st.session_state.current_chat = chat
+
+        archivo = f"{HISTORY_FOLDER}/{chat}.json"
+
+        if os.path.exists(archivo):
+            with open(archivo, "r") as f:
+                st.session_state.messages = json.load(f)
+        else:
+            st.session_state.messages = [
+                {"role": "system", "content": system_prompt}
+            ]
 
     # NOMBRE DEL PROYECTO
     if st.session_state.current_chat == "nuevo":
