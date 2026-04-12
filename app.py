@@ -324,14 +324,10 @@ arte del CSS:
 
 # 🎄 TÍTULO PERSONALIZADO
 st.markdown("""
-<div class="hero">
+<div class="logo">NIVARA</div>
 
-    <div class="logo">NIVARA</div>
-
-    <div class="subtitle">
-        Dirección creativa para experiencias navideñas en retail
-    </div>
-
+<div class="subtitle">
+Dirección creativa para experiencias navideñas en retail
 </div>
 """, unsafe_allow_html=True)
 
