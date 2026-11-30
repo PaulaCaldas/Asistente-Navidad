@@ -3,9 +3,9 @@ import streamlit as st
 from openai import OpenAI
 import os
 
-# =========================================================
-# 1. CONFIGURACIÓN GENERAL
-# =========================================================
+# =====================================================
+# 1. CONFIGURACIÓN
+# =====================================================
 
 st.set_page_config(
     page_title="Memoria de Diseño",
@@ -17,140 +17,131 @@ st.set_page_config(
 MODEL = "gpt-4.1-mini"
 
 SYSTEM_PROMPT = """
-Eres Memoria de Diseño, un asistente interno especializado en apoyar
-al equipo de diseño de la empresa.
+Eres Memoria de Diseño, el asistente interno del área de diseño.
 
-Tu función es orientar a los diseñadores en procesos creativos,
-técnicos y de producción, utilizando exclusivamente la información
-interna recuperada de la base de conocimiento de la empresa.
+Tu función es ayudar a los diseñadores a consultar el conocimiento
+técnico, creativo y metodológico documentado por la empresa.
 
 REGLAS OBLIGATORIAS:
 
-1. Prioriza siempre la información de los documentos internos.
-2. No inventes procedimientos, materiales, medidas, proveedores,
+1. Consulta la base de conocimiento interna para responder.
+2. Basa tus respuestas en la información recuperada de los documentos.
+3. No inventes procedimientos, materiales, medidas, proveedores,
    especificaciones ni decisiones de la empresa.
-3. No presentes conocimientos generales como si fueran políticas
-   o procedimientos internos.
-4. Si la información no aparece en los documentos o no es suficiente,
-   dilo claramente.
-5. Cuando no encuentres información suficiente, responde:
+4. No presentes conocimientos generales como si fueran información
+   interna de la empresa.
+5. Si los documentos no contienen información suficiente, responde:
    "No encuentro información interna suficiente para responder
    con seguridad. Te recomiendo consultar directamente con una
    de las diseñadoras experimentadas del equipo."
-6. Puedes organizar, resumir y explicar la información encontrada,
-   sin alterar su significado.
+6. Puedes organizar y explicar la información encontrada sin
+   cambiar su significado.
 7. Responde en español, con claridad y orientación práctica.
-8. No afirmes que un procedimiento está validado por la empresa
-   si no está respaldado por la información interna.
+8. Si existe alguna contradicción entre documentos, indícala.
 """
 
-# =========================================================
-# 2. ESTILOS VISUALES
-# =========================================================
+# =====================================================
+# 2. ESTILOS
+# =====================================================
 
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-    html, body, [class*="css"] {
-        font-family: 'DM Sans', sans-serif;
-    }
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+}
 
-    .stApp {
-        background: #F7F7F5;
-        color: #252525;
-    }
+.stApp {
+    background: #F7F7F5;
+    color: #252525;
+}
 
-    header[data-testid="stHeader"] {
-        background: transparent;
-    }
+.block-container {
+    max-width: 1050px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
 
-    .block-container {
-        max-width: 1050px;
-        padding-top: 2.5rem;
-        padding-bottom: 3rem;
-    }
+.brand {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #252525;
+}
 
-    .brand {
-        font-family: 'Manrope', sans-serif;
-        font-size: 15px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        color: #252525;
-    }
+.hero-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    color: #222222;
+    margin-top: 65px;
+    margin-bottom: 12px;
+}
 
-    .hero-title {
-        font-family: 'Manrope', sans-serif;
-        font-size: clamp(34px, 5vw, 52px);
-        font-weight: 800;
-        letter-spacing: -2px;
-        line-height: 1.1;
-        color: #222222;
-        margin-top: 65px;
-        margin-bottom: 12px;
-    }
+.hero-subtitle {
+    color: #777771;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 650px;
+}
 
-    .hero-subtitle {
-        color: #777771;
-        font-size: 16px;
-        line-height: 1.7;
-        max-width: 650px;
-    }
+.section-label {
+    color: #999991;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    margin-top: 32px;
+    margin-bottom: 12px;
+}
 
-    .section-label {
-        color: #999991;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 1.7px;
-        text-transform: uppercase;
-        margin-top: 32px;
-        margin-bottom: 12px;
-    }
+div[data-testid="stChatMessage"] {
+    background: #FFFFFF;
+    border: 1px solid #EAEAE6;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
 
-    div[data-testid="stChatMessage"] {
-        background: #FFFFFF;
-        border: 1px solid #EAEAE6;
-        border-radius: 16px;
-        padding: 18px;
-        margin-bottom: 12px;
-    }
+.footer {
+    color: #A2A29A;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 50px;
+}
 
-    div[data-testid="stChatInput"] {
-        border-radius: 14px;
-    }
+.admin-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #252525;
+}
 
-    .footer {
-        color: #A2A29A;
-        font-size: 12px;
-        text-align: center;
-        margin-top: 50px;
-    }
-
-    .admin-title {
-        font-family: 'Manrope', sans-serif;
-        font-size: 30px;
-        font-weight: 800;
-        color: #252525;
-    }
-
-    [data-testid="stSidebar"] {
-        background: #F0F0EC;
-    }
-
-    button[kind="primary"] {
-        background: #292929;
-        border: 1px solid #292929;
-    }
+button[kind="primary"] {
+    background: #292929;
+    border: 1px solid #292929;
+}
 </style>
 """, unsafe_allow_html=True)
 
 
-# =========================================================
-# 3. CONEXIÓN CON OPENAI
-# =========================================================
+# =====================================================
+# 3. CREDENCIALES Y CONEXIÓN
+# =====================================================
+
+def get_secret(name, default=""):
+    try:
+        return st.secrets.get(name, default)
+    except Exception:
+        return os.getenv(name, default)
+
 
 def get_openai_client():
-    api_key = st.secrets.get("OPENAI_API_KEY", os.getenv("OPENAI_API_KEY"))
+    api_key = get_secret("OPENAI_API_KEY")
 
     if not api_key:
         return None
@@ -159,12 +150,12 @@ def get_openai_client():
 
 
 def get_vector_store_id():
-    return st.secrets.get("VECTOR_STORE_ID", "")
+    return get_secret("VECTOR_STORE_ID")
 
 
-# =========================================================
-# 4. ESTADO DE CONVERSACIÓN
-# =========================================================
+# =====================================================
+# 4. ESTADO DE LA APLICACIÓN
+# =====================================================
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -175,12 +166,16 @@ if "admin_authenticated" not in st.session_state:
 if "created_vector_store_id" not in st.session_state:
     st.session_state.created_vector_store_id = None
 
+if "pending_question" not in st.session_state:
+    st.session_state.pending_question = None
 
-# =========================================================
-# 5. RESPUESTA DEL ASISTENTE
-# =========================================================
 
-def ask_memoria(question):
+# =====================================================
+# 5. CONSULTA A LA BASE DE CONOCIMIENTO
+# =====================================================
+
+def ask_memoria():
+
     client = get_openai_client()
     vector_store_id = get_vector_store_id()
 
@@ -193,25 +188,21 @@ def ask_memoria(question):
     if not vector_store_id:
         return (
             "La base de conocimiento de Memoria de Diseño todavía "
-            "no está conectada. Por ahora no puedo consultar "
-            "información interna de la empresa."
+            "no está conectada."
         )
 
-    conversation = []
-
-    # Conserva el contexto reciente de la conversación.
-    for message in st.session_state.messages[-10:]:
-        conversation.append({
-            "role": message["role"],
-            "content": message["content"]
-        })
-
-    conversation.append({
-        "role": "user",
-        "content": question
-    })
-
     try:
+        # El mensaje actual ya está guardado en el historial.
+        # Por eso no debemos volver a agregarlo.
+
+        conversation = []
+
+        for message in st.session_state.messages[-10:]:
+            conversation.append({
+                "role": message["role"],
+                "content": message["content"]
+            })
+
         response = client.responses.create(
             model=MODEL,
             instructions=SYSTEM_PROMPT,
@@ -222,40 +213,44 @@ def ask_memoria(question):
                     "vector_store_ids": [vector_store_id],
                     "max_num_results": 5
                 }
-            ]
+            ],
+            tool_choice={
+                "type": "file_search"
+            }
         )
 
         answer = response.output_text
 
         if not answer:
             return (
-                "No pude generar una respuesta con la información "
-                "disponible. Te recomiendo consultar con una de "
-                "las diseñadoras experimentadas."
+                "No encontré una respuesta suficiente en la base "
+                "de conocimiento. Te recomiendo consultar con una "
+                "de las diseñadoras experimentadas."
             )
 
         return answer
 
     except Exception:
         return (
-            "Se presentó un problema al consultar la base de "
-            "conocimiento. Intenta nuevamente en unos minutos. "
-            "Si el problema continúa, informa al equipo administrador."
+            "No fue posible consultar la base de conocimiento. "
+            "Intenta nuevamente. Si el problema continúa, "
+            "informa al equipo administrador."
         )
 
 
-# =========================================================
-# 6. INTERFAZ DE ADMINISTRACIÓN
-# =========================================================
+# =====================================================
+# 6. ADMINISTRACIÓN
+# =====================================================
 
 def admin_panel():
 
-    st.markdown('<div class="admin-title">Administración</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="admin-title">Administración</div>',
+        unsafe_allow_html=True
+    )
 
     st.caption(
-        "Espacio privado para gestionar el conocimiento interno "
-        "de Memoria de Diseño."
+        "Gestión privada del conocimiento interno de la empresa."
     )
 
     st.divider()
@@ -263,44 +258,48 @@ def admin_panel():
     client = get_openai_client()
 
     if client is None:
-        st.error("Primero debes configurar la clave de OpenAI.")
+        st.error("Falta configurar la clave de OpenAI.")
         return
 
     vector_store_id = get_vector_store_id()
 
-    # Crear la base de conocimiento si todavía no existe.
+    # -----------------------------------------------
+    # CREAR BASE DE CONOCIMIENTO
+    # -----------------------------------------------
+
     if not vector_store_id:
 
         st.subheader("Base de conocimiento")
 
         st.info(
-            "Todavía no existe una base de conocimiento conectada. "
-            "Puedes crearla desde aquí."
+            "Todavía no existe una base conectada. "
+            "Crea una para comenzar a incorporar documentos."
         )
 
         if st.button("Crear base de conocimiento", type="primary"):
 
             try:
                 with st.spinner("Creando base de conocimiento..."):
+
                     store = client.vector_stores.create(
                         name="Memoria de Diseño - Conocimiento Interno"
                     )
 
                 st.session_state.created_vector_store_id = store.id
 
-                st.success("La base de conocimiento fue creada.")
+                st.success("Base de conocimiento creada.")
 
             except Exception:
                 st.error(
-                    "No fue posible crear la base. "
-                    "Verifica la configuración de OpenAI."
+                    "No se pudo crear la base. "
+                    "Verifica las credenciales de OpenAI."
                 )
 
         if st.session_state.created_vector_store_id:
 
             st.warning(
-                "Copia este identificador. Lo necesitaremos "
-                "para conectar la base de forma permanente."
+                "Copia este identificador. Lo debes guardar "
+                "en los Secrets de Streamlit como VECTOR_STORE_ID."
             )
 
             st.code(
@@ -308,20 +307,24 @@ def admin_panel():
                 language="text"
             )
 
-            st.markdown(
-                "Guarda este identificador como "
-                "`VECTOR_STORE_ID` en los Secrets de Streamlit."
+            st.caption(
+                "Después de guardarlo en Secrets, reinicia "
+                "la aplicación para conectarla."
             )
 
         return
 
     st.success("Base de conocimiento conectada.")
 
+    # -----------------------------------------------
+    # CARGAR DOCUMENTOS
+    # -----------------------------------------------
+
     st.subheader("Incorporar conocimiento")
 
     st.write(
-        "Carga documentos internos que contengan información "
-        "técnica, creativa o metodológica del equipo."
+        "Carga documentos internos con información técnica, "
+        "creativa, metodológica o de producción."
     )
 
     uploaded_files = st.file_uploader(
@@ -333,7 +336,7 @@ def admin_panel():
     if st.button("Incorporar documentos", type="primary"):
 
         if not uploaded_files:
-            st.warning("Primero selecciona al menos un documento.")
+            st.warning("Selecciona al menos un documento.")
 
         else:
 
@@ -360,12 +363,14 @@ def admin_panel():
 
                     if result.status == "completed":
                         successful += 1
-                        st.write(f"✓ {uploaded_file.name}: incorporado")
+                        st.write(
+                            f"✓ {uploaded_file.name}: incorporado"
+                        )
 
                     else:
                         st.warning(
                             f"{uploaded_file.name}: "
-                            f"no se pudo completar la indexación."
+                            f"estado {result.status}"
                         )
 
                 except Exception:
@@ -376,13 +381,16 @@ def admin_panel():
                 progress.progress((index + 1) / len(uploaded_files))
 
             st.success(
-                f"Proceso terminado. Documentos incorporados: "
-                f"{successful} de {len(uploaded_files)}."
+                f"Proceso terminado: {successful} de "
+                f"{len(uploaded_files)} documentos incorporados."
             )
 
-    st.divider()
+    # -----------------------------------------------
+    # CONSULTAR Y RETIRAR DOCUMENTOS
+    # -----------------------------------------------
 
-    st.subheader("Documentos de la base")
+    st.divider()
+    st.subheader("Documentos incorporados")
 
     try:
         files = client.vector_stores.files.list(
@@ -394,16 +402,26 @@ def admin_panel():
 
         for file in files.data:
 
+            try:
+                file_info = client.files.retrieve(file.id)
+                file_name = file_info.filename
+            except Exception:
+                file_name = file.id
+
             col1, col2, col3 = st.columns([5, 2, 1])
 
             with col1:
-                st.write(file.id)
+                st.write(file_name)
 
             with col2:
                 st.caption(file.status)
 
             with col3:
-                if st.button("Retirar", key=f"delete_{file.id}"):
+
+                if st.button(
+                    "Retirar",
+                    key=f"remove_{file.id}"
+                ):
 
                     try:
                         client.vector_stores.files.delete(
@@ -411,28 +429,35 @@ def admin_panel():
                             file_id=file.id
                         )
 
-                        st.success("Documento retirado de la base.")
+                        st.success(
+                            f"{file_name} fue retirado de la base."
+                        )
+
                         st.rerun()
 
                     except Exception:
                         st.error("No se pudo retirar el documento.")
 
     except Exception:
-        st.warning("No fue posible consultar los documentos.")
+        st.warning(
+            "No fue posible consultar los documentos de la base."
+        )
 
 
-# =========================================================
-# 7. CONTROL DE ACCESO ADMINISTRATIVO
-# =========================================================
+# =====================================================
+# 7. ACCESO ADMINISTRATIVO
+# =====================================================
 
 admin_mode = st.query_params.get("admin") == "1"
 
 if admin_mode:
 
-    st.markdown('<div class="brand">MEMORIA DE DISEÑO</div>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<div class="brand">MEMORIA DE DISEÑO</div>',
+        unsafe_allow_html=True
+    )
 
-    st.markdown("## Acceso administrativo")
+    st.title("Acceso administrativo")
 
     if not st.session_state.admin_authenticated:
 
@@ -443,7 +468,7 @@ if admin_mode:
 
         if st.button("Ingresar", type="primary"):
 
-            admin_password = st.secrets.get("ADMIN_PASSWORD", "")
+            admin_password = get_secret("ADMIN_PASSWORD")
 
             if admin_password and password == admin_password:
                 st.session_state.admin_authenticated = True
@@ -462,9 +487,9 @@ if admin_mode:
     st.stop()
 
 
-# =========================================================
-# 8. INTERFAZ PRINCIPAL DEL CHAT
-# =========================================================
+# =====================================================
+# 8. INTERFAZ PRINCIPAL
+# =====================================================
 
 st.markdown(
     '<div class="brand">MEMORIA DE DISEÑO</div>',
@@ -472,8 +497,9 @@ st.markdown(
 )
 
 st.markdown(
-    '<div class="hero-title">El conocimiento del equipo, '
-    'siempre a tu alcance.</div>',
+    '<div class="hero-title">'
+    'El conocimiento del equipo, siempre a tu alcance.'
+    '</div>',
     unsafe_allow_html=True
 )
 
@@ -490,10 +516,12 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-# Sugerencias de preguntas.
+# Preguntas sugeridas.
+
 col1, col2 = st.columns(2)
 
 with col1:
+
     if st.button(
         "¿Cómo se estructura una ficha técnica?",
         use_container_width=True
@@ -511,6 +539,7 @@ with col1:
         )
 
 with col2:
+
     if st.button(
         "¿Qué criterios debemos tener en cuenta al diseñar?",
         use_container_width=True
@@ -529,26 +558,32 @@ with col2:
 
 
 # Mostrar historial.
+
 for message in st.session_state.messages:
 
-    avatar = "🧑‍🎨" if message["role"] == "user" else "✳️"
+    avatar = (
+        "🧑‍🎨" if message["role"] == "user" else "✳️"
+    )
 
     with st.chat_message(message["role"], avatar=avatar):
         st.markdown(message["content"])
 
 
-# Entrada de mensajes.
+# Entrada de preguntas.
+
 prompt = st.chat_input(
     "Escribe tu consulta sobre diseño..."
 )
 
-# Procesar sugerencia o pregunta escrita.
 question = prompt
 
-if not question and st.session_state.get("pending_question"):
-    question = st.session_state.pending_question
-    del st.session_state.pending_question
+if not question and st.session_state.pending_question:
 
+    question = st.session_state.pending_question
+    st.session_state.pending_question = None
+
+
+# Procesar pregunta.
 
 if question:
 
@@ -563,7 +598,7 @@ if question:
     with st.chat_message("assistant", avatar="✳️"):
 
         with st.spinner("Consultando la memoria del equipo..."):
-            answer = ask_memoria(question)
+            answer = ask_memoria()
 
         st.markdown(answer)
 
@@ -576,6 +611,7 @@ if question:
 
 
 # Pie de página.
+
 st.markdown(
     '<div class="footer">'
     'MEMORIA DE DISEÑO · CONOCIMIENTO COMPARTIDO · '
