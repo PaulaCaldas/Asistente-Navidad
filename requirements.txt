@@ -1,7 +1,2 @@
-streamlit
-openai
-replicate==0.25.2
-pydantic==1.10.13
-Pillow
-PyPDF2
-pandas
+streamlit>=1.40.0
+openai>=1.75.0
