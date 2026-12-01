@@ -513,6 +513,27 @@ div[data-testid="stAlert"] svg {
     opacity: 1 !important;
 }
 
+/* CORREGIR AUTOCOMPLETADO DE CHROME EN CORREO Y CONTRASEÑA */
+
+.stApp input:-webkit-autofill,
+.stApp input:-webkit-autofill:hover,
+.stApp input:-webkit-autofill:focus,
+.stApp input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    -webkit-text-fill-color: #292323 !important;
+    caret-color: #481B25 !important;
+    border: 1.5px solid #713B49 !important;
+    transition: background-color 999999s ease-in-out 0s !important;
+}
+
+/* Mantener los campos blancos incluso cuando Chrome los rellena */
+.stApp input {
+    background-color: #FFFFFF !important;
+    color: #292323 !important;
+    -webkit-text-fill-color: #292323 !important;
+}
+
 
     </style>
     """,
