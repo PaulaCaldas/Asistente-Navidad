@@ -395,27 +395,32 @@ st.markdown(
     border-color: #642B35 !important;
 }
 
-/* Mensajes de alerta: texto legible */
-[data-testid="stAlert"] {
-    background-color: #F5E7E7 !important;
-    border: 1px solid #8B4554 !important;
-    border-radius: 10px !important;
-}
+/* MENSAJES DE ERROR Y ALERTAS - MEMORIA DE DISEÑO */
 
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span,
-[data-testid="stAlert"] div {
+div[data-testid="stAlert"],
+div[data-testid="stAlertContainer"] {
+    background-color: #F7E9E9 !important;
+    border: 1px solid #D5A7AE !important;
+    border-radius: 10px !important;
     color: #42191F !important;
 }
 
-/* Mensajes de error */
-[data-testid="stAlert"][kind="error"] {
-    background-color: #F8E5E5 !important;
+/* Forzar contraste en todo el contenido */
+div[data-testid="stAlert"] *,
+div[data-testid="stAlertContainer"] * {
+    color: #42191F !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #42191F !important;
 }
 
-[data-testid="stAlert"][kind="error"] * {
-    color: #11-4800 !important;
+/* Iconos */
+div[data-testid="stAlert"] svg {
+    fill: #8B4554 !important;
+    color: #8B4554 !important;
 }
+
+
+
 
     </style>
     """,
