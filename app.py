@@ -125,14 +125,14 @@ st.markdown(
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
     :root {
-        --wine: #42191f;
-        --wine-2: #5a252d;
-        --rose: #92545d;
-        --paper: #faf6f3;
-        --ink: #242020;
-        --muted: #746b69;
-        --line: #eadfdb;
-        --soft-rose: #f2e7e5;
+        --wine: #481B25;
+        --wine-2: #5A252D;
+        --rose: #92545D;
+        --paper: #F8F4F1;
+        --ink: #292323;
+        --muted: #625957;
+        --line: #DCCBCB;
+        --soft-rose: #F2E7E5;
     }
 
     html, body, [class*="css"] {
