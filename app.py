@@ -395,6 +395,28 @@ st.markdown(
     border-color: #642B35 !important;
 }
 
+/* Mensajes de alerta: texto legible */
+[data-testid="stAlert"] {
+    background-color: #F5E7E7 !important;
+    border: 1px solid #8B4554 !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div {
+    color: #42191F !important;
+}
+
+/* Mensajes de error */
+[data-testid="stAlert"][kind="error"] {
+    background-color: #F8E5E5 !important;
+}
+
+[data-testid="stAlert"][kind="error"] * {
+    color: #7A2028 !important;
+}
+
     </style>
     """,
     unsafe_allow_html=True,
