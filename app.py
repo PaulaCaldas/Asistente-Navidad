@@ -316,6 +316,62 @@ st.markdown(
     }
 
     footer {visibility: hidden;}
+    
+/* ===== MEJORA DE LEGIBILIDAD ===== */
+
+/* Textos generales */
+.stApp,
+.stApp p,
+.stApp li,
+.stApp label,
+.stMarkdown,
+.stMarkdown p,
+[data-testid="stWidgetLabel"] {
+    color: #292323 !important;
+}
+
+/* Títulos */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #481B25 !important;
+    font-weight: 700 !important;
+}
+
+/* Etiquetas de correo y contraseña */
+.stTextInput label,
+.stTextInput label p {
+    color: #292323 !important;
+    font-weight: 600 !important;
+}
+
+/* Campos de escritura */
+.stTextInput input {
+    background-color: #FFFFFF !important;
+    color: #292323 !important;
+    border: 1.5px solid #713B49 !important;
+}
+
+/* Texto de ejemplo */
+.stTextInput input::placeholder {
+    color: #625957 !important;
+    opacity: 1 !important;
+}
+
+/* Botones */
+.stButton button {
+    background-color: #481B25 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Mensajes secundarios */
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: #625957 !important;
+}
+
     </style>
     """,
     unsafe_allow_html=True,
