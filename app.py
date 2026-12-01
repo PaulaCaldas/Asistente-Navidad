@@ -675,16 +675,14 @@ def list_conversations():
         )
         return result.data or []
 
+    
     except Exception as exc:
-        print(
-            f"ERROR AL RECUPERAR HISTORIAL: "
-            f"{type(exc).__name__}: {exc}"
-        )
         st.error(
-            "No se pudo recuperar el historial. "
-            "El administrador debe revisar los registros de la aplicación."
+            f"ERROR AL RECUPERAR HISTORIAL: "
+            f"{type(exc).__name__}: {str(exc)}"
         )
         return []
+
 
 
 
