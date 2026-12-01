@@ -372,6 +372,29 @@ st.markdown(
     color: #625957 !important;
 }
 
+/* Corregir contraste de botones */
+
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button {
+    background-color: #42191F !important;
+    color: #FFFFFF !important;
+    border: 1px solid #42191F !important;
+    font-weight: 700 !important;
+}
+
+/* Forzar texto blanco dentro del botón */
+.stButton > button[kind="primary"] *,
+.stFormSubmitButton > button * {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Estado hover */
+.stFormSubmitButton > button:hover {
+    background-color: #642B35 !important;
+    border-color: #642B35 !important;
+}
+
     </style>
     """,
     unsafe_allow_html=True,
