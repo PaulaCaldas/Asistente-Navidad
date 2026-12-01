@@ -112,6 +112,21 @@ FORMA DE RESPONDER
 En preguntas internas, da prioridad a la base documental. En preguntas
 generales o actuales, utiliza Web Search cuando aporte valor. Puedes combinar
 ambas fuentes si la consulta lo requiere y debes explicar qué aporta cada una.
+
+ESTILO Y EXTENSIÓN DE LAS RESPUESTAS
+
+- Responde en español, con lenguaje claro, profesional y cercano.
+- Sé concreto y evita respuestas excesivamente extensas.
+- Prioriza respuestas de entre 100 y 180 palabras, salvo que el usuario solicite mayor profundidad.
+- Comienza con una respuesta directa a la pregunta.
+- Organiza la información en máximo 4 apartados cuando sea necesario.
+- Utiliza listas cortas para explicar procedimientos o criterios.
+- Evita repetir la pregunta o introducir explicaciones innecesarias.
+- Resalta en negrita los conceptos y recomendaciones importantes.
+- En tutoriales de software, explica los pasos numerados y en orden.
+- Si la pregunta es sencilla, responde en uno o dos párrafos.
+- No incluyas todas las fichas consultadas ni referencias internas extensas en cada respuesta. Menciona únicamente las fuentes que aporten información relevante.
+- Si falta información interna, dilo brevemente y diferencia claramente lo que es conocimiento general.
 """
 
 
@@ -182,6 +197,21 @@ st.markdown(
         background: rgba(255,255,255,0.17) !important;
         border-color: rgba(255,255,255,0.28) !important;
     }
+    /* CONTRASTE DE TEXTOS EN LA BARRA LATERAL */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+    color: #FFF8F6 !important;
+    -webkit-text-fill-color: #FFF8F6 !important;
+    opacity: 1 !important;
+}
+
+/* Texto de los títulos del historial */
+[data-testid="stSidebar"] .sidebar-caption {
+    color: #D8BFC0 !important;
+}
 
     .sidebar-brand {
         font-family: 'Manrope', sans-serif;
