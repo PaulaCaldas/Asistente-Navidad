@@ -637,10 +637,13 @@ def db_client_for_user():
     return supabase
 
 
+
 def list_conversations():
     supabase = db_client_for_user()
+
     if not supabase or not st.session_state.user:
         return []
+
     try:
         result = (
             supabase.table("conversations")
@@ -650,9 +653,18 @@ def list_conversations():
             .execute()
         )
         return result.data or []
+
     except Exception as exc:
-        st.error("No se pudo recuperar el historial. Verifica la configuración de la base de datos.")
+        print(
+            f"ERROR AL RECUPERAR HISTORIAL: "
+            f"{type(exc).__name__}: {exc}"
+        )
+        st.error(
+            "No se pudo recuperar el historial. "
+            "El administrador debe revisar los registros de la aplicación."
+        )
         return []
+
 
 
 def create_conversation(title="Nueva conversación"):
