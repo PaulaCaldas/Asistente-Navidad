@@ -1081,7 +1081,7 @@ def main_app():
             st.markdown(question)
 
         with st.chat_message("assistant", avatar="✳️"):
-            with st.spinner("Consultando el conocimiento del equipo y, cuando hace falta, internet..."):
+            with st.spinner("Revisando la información para ayudarte..."):
                 answer, citations = ask_memoria()
             st.markdown(answer)
             render_citations(citations)
