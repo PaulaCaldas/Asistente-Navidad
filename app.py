@@ -414,7 +414,7 @@ st.markdown(
 }
 
 [data-testid="stAlert"][kind="error"] * {
-    color: #7A2028 !important;
+    color: #11-4800 !important;
 }
 
     </style>
