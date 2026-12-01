@@ -419,7 +419,99 @@ div[data-testid="stAlert"] svg {
     color: #8B4554 !important;
 }
 
+/* Iconos */
+div[data-testid="stAlert"] svg {
+    fill: #8B4554 !important;
+    color: #8B4554 !important;
+}
 
+/* ==========================================
+   AJUSTE FINAL DE CONTRASTE
+   MEMORIA DE DISEÑO
+   ========================================== */
+
+/* 1. BOTONES VINO: TEXTO SIEMPRE BLANCO */
+.stApp .stButton > button,
+.stApp .stFormSubmitButton > button {
+    background-color: #481B25 !important;
+    color: #FFFFFF !important;
+    border-color: #481B25 !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Forzar blanco en los textos internos de los botones */
+.stApp .stButton > button *,
+.stApp .stFormSubmitButton > button * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Hover de botones */
+.stApp .stButton > button:hover,
+.stApp .stFormSubmitButton > button:hover {
+    background-color: #713B49 !important;
+    border-color: #713B49 !important;
+}
+
+/* 2. BARRA DE ESCRITURA DEL CHAT */
+.stApp [data-testid="stChatInput"] {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #92545D !important;
+    border-radius: 16px !important;
+}
+
+.stApp [data-testid="stChatInput"] textarea {
+    background-color: #FFFFFF !important;
+    color: #292323 !important;
+    -webkit-text-fill-color: #292323 !important;
+    caret-color: #481B25 !important;
+}
+
+/* Texto de ejemplo de la barra */
+.stApp [data-testid="stChatInput"] textarea::placeholder {
+    color: #625957 !important;
+    -webkit-text-fill-color: #625957 !important;
+    opacity: 1 !important;
+}
+
+/* Icono de enviar */
+.stApp [data-testid="stChatInput"] button {
+    color: #FFFFFF !important;
+}
+
+/* 3. TEXTOS DE LOS MENSAJES DEL CHAT */
+.stApp [data-testid="stChatMessage"] p,
+.stApp [data-testid="stChatMessage"] li,
+.stApp [data-testid="stChatMessage"] span {
+    color: #292323 !important;
+}
+
+/* 4. MENSAJES Y ALERTAS */
+.stApp [data-testid="stAlert"] {
+    background-color: #F7E9E9 !important;
+    border: 1px solid #D5A7AE !important;
+}
+
+.stApp [data-testid="stAlert"] * {
+    color: #42191F !important;
+    -webkit-text-fill-color: #42191F !important;
+    opacity: 1 !important;
+}
+
+/* 5. CAMPOS DE TEXTO */
+.stApp input,
+.stApp textarea {
+    color: #292323 !important;
+    -webkit-text-fill-color: #292323 !important;
+    caret-color: #481B25 !important;
+}
+
+.stApp input::placeholder {
+    color: #625957 !important;
+    -webkit-text-fill-color: #625957 !important;
+    opacity: 1 !important;
+}
 
 
     </style>
