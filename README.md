@@ -1,2 +1,2 @@
-# Asistente-Navidad
-Asistente creativo con IA para diseño navideño en centros comerciales (storytelling, concepto y visualización).
+# MEMORIA-DISEÑO
+Asistente inteligente para el equipo de diseño, que busca la autonomía y fluidez del trabajo
